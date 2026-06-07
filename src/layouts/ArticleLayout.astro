@@ -1,0 +1,175 @@
+---
+const { frontmatter } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{frontmatter.title} | GridReadyHome</title>
+  <meta name="description" content={frontmatter.description} />
+  <link rel="canonical" href={Astro.url.href} />
+  <style>
+    :root {
+      --text: #1a1a2e;
+      --bg: #fafafa;
+      --accent: #e94560;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --card-bg: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      background: white;
+    }
+    .site-header nav {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .site-header a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .site-header .nav-links a {
+      font-weight: 400;
+      font-size: 0.9rem;
+      margin-left: 1.5rem;
+      color: var(--muted);
+    }
+    .site-header .nav-links a:hover { color: var(--accent); }
+    article {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .who-box {
+      background: #f0f4ff;
+      border-left: 4px solid #3b82f6;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .who-box.skip {
+      background: #fef2f2;
+      border-left-color: #ef4444;
+    }
+    .who-box strong { display: block; margin-bottom: 0.25rem; }
+    :global(article h2) {
+      font-size: 1.5rem;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid var(--border);
+    }
+    :global(article h3) {
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    :global(article p) { margin-bottom: 1rem; }
+    :global(article ul), :global(article ol) {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+    :global(article li) { margin-bottom: 0.3rem; }
+    :global(article table) {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    :global(article th) {
+      background: #f3f4f6;
+      text-align: left;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    :global(article td) {
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+    }
+    :global(article tr:nth-child(even)) { background: #f9fafb; }
+    .affiliate-disclosure {
+      background: #fffbeb;
+      border: 1px solid #fbbf24;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #92400e;
+      margin: 2rem 0;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4rem;
+    }
+    .site-footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <a href="/">⚡ GridReadyHome</a>
+      <div class="nav-links">
+        <a href="/articles/">Guides</a>
+        <a href="/about/">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <article>
+    <h1>{frontmatter.title}</h1>
+    <p class="meta">
+      Published: {frontmatter.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+      {frontmatter.updatedDate && ` · Updated: ${frontmatter.updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`}
+    </p>
+
+    <div class="who-box">
+      <strong>👤 Who this is for</strong>
+      {frontmatter.whoFor}
+    </div>
+    <div class="who-box skip">
+      <strong>🚫 Who should skip this</strong>
+      {frontmatter.whoSkip}
+    </div>
+
+    <slot />
+
+    <div class="affiliate-disclosure">
+      <strong>Affiliate Disclosure:</strong> GridReadyHome is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. This helps us keep our guides free and updated. We only recommend products we've genuinely evaluated.
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <p>© 2026 GridReadyHome · <a href="/privacy/">Privacy</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a> · <a href="/contact/">Contact</a></p>
+    <p style="margin-top:0.5rem;">Practical backup power guides for apartments, renters, and everyday emergencies.</p>
+  </footer>
+</body>
+</html>
